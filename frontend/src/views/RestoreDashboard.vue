@@ -183,24 +183,24 @@ import { fetchJson } from '@/api/client'
 
 interface SimpleDict { [key: string]: unknown }
 
-const health = ref<SimpleDict | null>(null)
+const health = ref<any>(null)
 const healthState = ref<'loading' | 'ready' | 'error'>('loading')
 
-const pipeline = ref<SimpleDict | null>(null)
-const restoreChains = ref<SimpleDict | null>(null)
+const pipeline = ref<any>(null)
+const restoreChains = ref<any>(null)
 const chainState = ref<'loading' | 'ready' | 'error'>('loading')
 
-const preventiveData = ref<SimpleDict | null>(null)
-const prevSummary = ref<SimpleDict | null>(null)
+const preventiveData = ref<any>(null)
+const prevSummary = ref<any>(null)
 const preventiveState = ref<'loading' | 'ready' | 'error'>('loading')
 
-const exhibitChains = ref<SimpleDict | null>(null)
+const exhibitChains = ref<any>(null)
 const exhibitState = ref<'loading' | 'ready' | 'error'>('loading')
 
-const digiResearch = ref<SimpleDict | null>(null)
+const digiResearch = ref<any>(null)
 const digiState = ref<'loading' | 'ready' | 'error'>('loading')
 
-const mgmtData = ref<SimpleDict | null>(null)
+const mgmtData = ref<any>(null)
 const mgmtState = ref<'loading' | 'ready' | 'error'>('loading')
 
 const pipelineCards = ref<{ label: string; value: number }[]>([])

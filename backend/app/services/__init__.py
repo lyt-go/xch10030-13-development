@@ -20,6 +20,7 @@ from app.services.research_pub import ResearchPubService
 from app.services.annual_report import AnnualReportService
 from app.services.equipment_calib import EquipmentCalibService
 from app.services.standard_reg import StandardRegService
+from app.services.census_flow import census_module_service
 
 SERVICES: dict[str, BaseModuleService] = {
     "artifact_register": ArtifactRegisterService(),
@@ -40,6 +41,10 @@ SERVICES: dict[str, BaseModuleService] = {
     "annual_report": AnnualReportService(),
     "equipment_calib": EquipmentCalibService(),
     "standard_reg": StandardRegService(),
+    "census_flow": census_module_service,
+    # 同一普查签收领域的模块键别名，兼容按模块名分派的调用方
+    "census_signoff": census_module_service,
+    "census": census_module_service,
 }
 
 

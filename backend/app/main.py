@@ -11,6 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
 from app.routers import ROUTERS
 from app.routers.resource import cross_router
+from app.routers.census import census_router, module_alias_router
 from app.store import store
 
 app = FastAPI(title="文物修复保护档案系统", version="1.0.0")
@@ -38,7 +39,17 @@ def overview() -> dict[str, object]:
 # 跨模块查询路由，prefix由main.py指定，放在 /api/{module} 之前注册
 app.include_router(cross_router, prefix="/api/cross")
 
-# 资源路由含 /api/{module}，必须放在 health / overview / cross 之后注册，
+# 普查批量签收领域路由（固定前缀，须在 /api/{module} 动态路由之前注册）。
+# 同时挂载 /api/census-signoff 别名前缀，方便不同调用方接入。
+app.include_router(census_router, prefix="/api/census")
+app.include_router(census_router, prefix="/api/census-signoff")
+# 兼容既有跨模块路由风格与 survey 命名
+app.include_router(census_router, prefix="/api/cross/census")
+app.include_router(census_router, prefix="/api/survey")
+# 贴近既有模块的兼容入口（/api/damage_assess/batch-sign 等）
+app.include_router(module_alias_router)
+
+# 资源路由含 /api/{module}，必须放在 health / overview / cross / census 之后注册，
 # 否则固定路径会被动态路径抢先匹配。
 for module in ROUTERS:
     app.include_router(module.router)
